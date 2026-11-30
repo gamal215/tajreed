@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تجريد | Tajreed demo</title>
+<style>
+body{font-family:"Amiri","Noto Naskh Arabic",serif;max-width:640px;margin:2rem auto;padding:0 1rem;background:#f4faf6;color:#16352a;font-size:1.25rem}
+h1{font-size:1.6rem;margin-bottom:.2rem}p.s{margin-top:0;color:#4b6b5c;font-size:1rem}
+input{width:100%;box-sizing:border-box;padding:.7rem;font:inherit;border:2px solid #2f8f63;border-radius:10px}
+li{list-style:none;padding:.6rem .8rem;margin:.4rem 0;background:#fff;border-radius:10px;line-height:2}
+ul{padding:0}mark{background:#ffe08a;border-radius:4px;padding:0 2px}
+small{color:#4b6b5c;font-size:.9rem}
+</style>
+</head>
+<body>
+<h1>تجريد</h1>
+<p class="s">ابحث من غير تشكيل ولا همزات. جرّب: <b>الي</b> أو <b>ذكري</b> أو <b>مدرسه</b> أو <b>2026</b></p>
+<input id="q" placeholder="اكتب للبحث…" autofocus>
+<ul id="out"></ul>
+<small id="n"></small>
+<script src="../dist/tajreed.min.js"></script>
+<script>
+var lines = [
+  'قِفَا نَبْكِ مِنْ ذِكْرَى حَبِيبٍ وَمَنْزِلِ',
+  'أَلَا لَيْتَ شِعْرِي هَلْ أَبِيتَنَّ لَيْلَةً',
+  'إِنَّ مَعَ الْعُسْرِ يُسْرًا',
+  'ذَهَبْتُ إِلَى الْمَدْرَسَةِ فِي سَنَةِ ٢٠٢٦',
+  'العِلْمُ نُورٌ وَالجَهْلُ ظَلَامٌ',
+  'اللُّغَةُ الْعَرَبِيَّةُ لُغَةُ الْقُرْآنِ',
+  'وَمَا نَيْلُ الْمَطَالِبِ بِالتَّمَنِّي',
+  'إلى المجد والعلا'
+];
+var q = document.getElementById('q'), out = document.getElementById('out'), n = document.getElementById('n');
+function render() {
+  var res = Tajreed.search(lines, q.value);
+  out.innerHTML = res.map(function (l) { return '<li>' + Tajreed.highlight(l, q.value) + '</li>'; }).join('');
+  n.textContent = res.length + ' / ' + lines.length;
+}
+q.addEventListener('input', render); render();
+</script>
+</body>
+</html>
