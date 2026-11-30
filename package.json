@@ -1,0 +1,16 @@
+{
+  "name": "tajreed",
+  "version": "1.0.0",
+  "description": "Tiny dependency-free Arabic text normalization and search: strip tashkeel, unify hamza, search and highlight.",
+  "type": "module",
+  "main": "./dist/tajreed.esm.js",
+  "module": "./dist/tajreed.esm.js",
+  "unpkg": "./dist/tajreed.min.js",
+  "exports": { ".": "./dist/tajreed.esm.js" },
+  "files": ["dist", "src", "README.md", "LICENSE"],
+  "scripts": { "build": "node build.mjs", "test": "node build.mjs && node --test test/test.mjs" },
+  "keywords": ["arabic", "search", "normalization", "tashkeel", "diacritics", "hamza", "highlight"],
+  "author": "جمال أيمن",
+  "license": "MIT",
+  "devDependencies": { "esbuild": "^0.25.0" }
+}
