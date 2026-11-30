@@ -1,0 +1,71 @@
+# Tajreed (تجريد)
+
+Tiny, dependency-free Arabic text normalization and search. About 2 KB minified (about 1 KB gzipped). Works in the browser and in Node.
+
+Search that ignores tashkeel, tatweel, hamza forms, ta marbuta, alef maqsura and Arabic-Indic digits, so "إسلام" finds "اسلام", "ذِكْرَى" finds "ذكري", and "٢٠٢٦" finds "2026".
+
+## Install
+
+```
+npm install tajreed
+```
+
+or use a script tag:
+
+```html
+<script src="https://unpkg.com/tajreed"></script>
+<script>
+  Tajreed.normalize('أَلْقُرْآنُ'); // "القران"
+</script>
+```
+
+## Usage
+
+```js
+import { normalize, includes, search, highlight } from 'tajreed';
+
+normalize('أَلْقُرْآنُ الكَرِيمُ ١٢');   // "القران الكريم 12"
+
+includes('قِفَا نَبْكِ مِنْ ذِكْرَى', 'ذكري'); // true
+
+search(['أحمد', 'إبراهيم', 'سعيد'], 'احمد');   // ['أحمد']
+search(books, 'مدرسه', (b) => b.title);         // objects, with a key function
+
+highlight('قِفَا نَبْكِ', 'نبك');
+// 'قِفَا <mark>نَبْكِ</mark>'  (original text and diacritics kept, HTML escaped)
+
+highlight('إسلام', 'اسلام', (m) => `<b>${m}</b>`); // custom wrapper
+```
+
+## API
+
+| Function | What it does |
+| --- | --- |
+| `stripTashkeel(s)` | Remove diacritics and Quranic marks |
+| `stripTatweel(s)` | Remove kashida (ـ) |
+| `unifyHamza(s)` | أ إ آ ٱ to ا |
+| `unifyTaMarbuta(s)` | ة to ه |
+| `unifyYa(s)` | ى to ي |
+| `toWesternDigits(s)` | ٠١٢ and ۰۱۲ to 012 |
+| `toArabicDigits(s)` | 012 to ٠١٢ |
+| `normalize(s)` | All of the above, except `toArabicDigits` |
+| `includes(text, query)` | True if text contains query, ignoring all differences |
+| `search(items, query, key?)` | Filter strings, or objects via `key` |
+| `highlight(text, query, wrap?)` | Wrap matches in `<mark>`, keeping the original text. Output is HTML-escaped |
+
+Notes: ؤ and ئ are left as they are, since merging them changes meaning in too many words. Matching is substring based, not word based.
+
+## Demo
+
+Open `demo/index.html` in a browser.
+
+## Develop
+
+```
+npm install
+npm test
+```
+
+## License
+
+MIT, copyright جمال أيمن (Gamal Ayman).
