@@ -6,14 +6,10 @@ Search that ignores tashkeel, tatweel, hamza forms, ta marbuta, alef maqsura and
 
 ## Install
 
-```
-npm install tajreed
-```
-
-or use a script tag:
+There is no npm package; use the files in `dist/` straight from this repo. Download `dist/tajreed.min.js` and use a script tag:
 
 ```html
-<script src="https://unpkg.com/tajreed"></script>
+<script src="tajreed.min.js"></script>
 <script>
   Tajreed.normalize('أَلْقُرْآنُ'); // "القران"
 </script>
@@ -22,7 +18,7 @@ or use a script tag:
 ## Usage
 
 ```js
-import { normalize, includes, search, highlight } from 'tajreed';
+import { normalize, includes, search, highlight } from './tajreed.esm.js';
 
 normalize('أَلْقُرْآنُ الكَرِيمُ ١٢');   // "القران الكريم 12"
 
