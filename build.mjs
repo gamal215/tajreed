@@ -1,3 +1,4 @@
+// Copyright 2026 جمال أيمن (Gamal Ayman). SPDX-License-Identifier: Apache-2.0
 import { build } from 'esbuild';
 import fs from 'fs';
 await build({ entryPoints: ['src/index.js'], outfile: 'dist/tajreed.min.js', bundle: true, minify: true, format: 'iife', globalName: 'Tajreed', target: 'es2018' });
