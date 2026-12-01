@@ -3,6 +3,7 @@ message: "If you use this software, please cite it as below."
 title: "tajreed"
 type: software
 version: 1.0.0
+doi: 10.5281/zenodo.24714662
 abstract: "Tiny dependency-free Arabic text normalization and search. Strip tashkeel, unify hamza, search and highlight."
 authors:
   - family-names: "Ayman"
