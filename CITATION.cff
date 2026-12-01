@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "tajreed"
+type: software
+version: 1.0.0
+abstract: "Tiny dependency-free Arabic text normalization and search. Strip tashkeel, unify hamza, search and highlight."
+authors:
+  - family-names: "Ayman"
+    given-names: "Gamal"
+    orcid: "https://orcid.org/0009-0009-6853-7174"
+license: Apache-2.0
+repository-code: "https://github.com/gamal215/tajreed"
