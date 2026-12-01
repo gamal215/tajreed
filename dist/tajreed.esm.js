@@ -1,3 +1,4 @@
+/*! tajreed | Copyright 2026 جمال أيمن (Gamal Ayman) | SPDX-License-Identifier: Apache-2.0 */
 const MARKS = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/;
 const MARKS_G = new RegExp(MARKS.source, 'g');
 const TASHKEEL_G = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g;
