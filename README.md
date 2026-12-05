@@ -1,5 +1,9 @@
 # Tajreed (تجريد)
 
+> **In Node with npm?** [ghirbal](https://github.com/gamal215/ghirbal) is the npm/Node package, with a search index and exact match ranges. Tajreed is the browser bundle and the citable one (DOI).
+>
+> **في Node عبر npm؟** [غربال](https://github.com/gamal215/ghirbal) هو حزمة npm/Node، بفهرس بحث ومواضع مطابقة دقيقة. تجريد هو ملف المتصفّح والنسخة القابلة للاستشهاد (DOI).
+
 Tiny, dependency-free Arabic text normalization and search. About 2 KB minified (about 1 KB gzipped). Works in the browser and in Node.
 
 Search that ignores tashkeel, tatweel, hamza forms, ta marbuta, alef maqsura and Arabic-Indic digits, so "إسلام" finds "اسلام", "ذِكْرَى" finds "ذكري", and "٢٠٢٦" finds "2026".
