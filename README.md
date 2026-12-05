@@ -1,5 +1,7 @@
 # Tajreed (تجريد)
 
+> Part of a set of small, dependency-free Arabic tools: **[أدوات عربية](https://gamal215.github.io/arabic-tools/)**.
+
 > **In Node with npm?** [ghirbal](https://github.com/gamal215/ghirbal) is the npm/Node package, with a search index and exact match ranges. Tajreed is the browser bundle and the citable one (DOI).
 >
 > **في Node عبر npm؟** [غربال](https://github.com/gamal215/ghirbal) هو حزمة npm/Node، بفهرس بحث ومواضع مطابقة دقيقة. تجريد هو ملف المتصفّح والنسخة القابلة للاستشهاد (DOI).
